@@ -57,6 +57,7 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const firebaseConfig={apiKey:"AIzaSyAUsOUo5b6mV9GCTZWgNBaEopWLTJ7MXRI",authDomain:"gta-uae.firebaseapp.com",databaseURL:"https://gta-uae-default-rtdb.firebaseio.com",projectId:"gta-uae",storageBucket:"gta-uae.firebasestorage.app",messagingSenderId:"460165509157",appId:"1:460165509157:web:bf13a7c11230d47c234fcc"};
 let firebaseUser=null,lastChatSent=0,firebaseAuth=null,firebaseDB=null,ref=null,push=null,onChildAdded=null,query=null,limitToLast=null,serverTimestamp=null;
+const el=id=>document.getElementById(id);
 const mount=document.querySelector('#game'),scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc5d8);scene.fog=new THREE.Fog(0x9bc5d8,90,310);
 const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.1,500);
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;mount.appendChild(renderer.domElement);
@@ -172,7 +173,7 @@ function makeCar(x,z,color){
 makeCar(-12,9,0xb82d27);makeCar(18,9,0x2476b9);makeCar(-18,51,0xe2b84e);makeCar(25,-33,0xeeeeee);makeCar(-58,9,0x34795e);
 let car=cars[0];
 let yaw=0,pitch=-.12,keys={},inCar=false,fly=false,speed=7,jump=8,cash=2500,health=100,stamina=100,strength=1,wanted=0,day=true,velocityY=0,onGround=true;
-const el=id=>document.getElementById(id);function toast(s){el('toast').textContent=s;el('toast').style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>el('toast').style.opacity=0,1800)}
+function toast(s){el('toast').textContent=s;el('toast').style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>el('toast').style.opacity=0,1800)}
 function log(s){const l=el('log');l.textContent+='\\n'+s;l.scrollTop=l.scrollHeight}
 function addCityMessage(data){const box=el('messages'),row=document.createElement('div');row.className='msg';const who=document.createElement('b');who.textContent=(data.name||'Player')+': ';const body=document.createElement('span');body.textContent=data.text||'';row.append(who,body);box.appendChild(row);while(box.children.length>40)box.removeChild(box.firstChild);box.scrollTop=box.scrollHeight}
 async function setupFirebaseChat(){try{const [appMod,authMod,dbMod]=await Promise.all([import('https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js'),import('https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js'),import('https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js')]);const app=appMod.initializeApp(firebaseConfig);firebaseAuth=authMod.getAuth(app);firebaseDB=dbMod.getDatabase(app);ref=dbMod.ref;push=dbMod.push;onChildAdded=dbMod.onChildAdded;query=dbMod.query;limitToLast=dbMod.limitToLast;serverTimestamp=dbMod.serverTimestamp;authMod.onAuthStateChanged(firebaseAuth,user=>{firebaseUser=user;if(!user)return;el('chatStatus').textContent='Online';const feed=query(ref(firebaseDB,'cityChat'),limitToLast(40));onChildAdded(feed,snap=>addCityMessage(snap.val()||{}),err=>{el('chatStatus').textContent='Chat error';log('Chat read error: '+err.message)});});await authMod.signInAnonymously(firebaseAuth)}catch(err){el('chatStatus').textContent='Offline';log('Chat connection failed: '+err.message)}}
