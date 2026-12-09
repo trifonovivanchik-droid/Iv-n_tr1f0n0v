@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GTA UAE — Open City</title>
+<style>
+:root{--gold:#f4c45e;--panel:rgba(9,14,22,.88);--line:rgba(255,255,255,.13)}
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#101820;color:#fff;font-family:Inter,system-ui,Arial}
+#game{position:fixed;inset:0}canvas{display:block}
+#top{position:fixed;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.brand{font-weight:1000;font-size:25px;letter-spacing:2px;text-shadow:0 3px 15px #000}.brand span{color:var(--gold)}
+.hud{display:flex;gap:9px}.chip,.panel{background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(12px);border-radius:12px;padding:10px 14px;box-shadow:0 8px 30px #0005}
+.chip{font-size:13px}.chip b{color:var(--gold)}
+#left{position:fixed;left:20px;top:90px;width:210px}.panel h3{margin:0 0 10px;color:var(--gold);font-size:12px;letter-spacing:1.5px}
+.stat{font-size:12px;color:#c7d0dc;margin:8px 0}.bar{height:6px;background:#ffffff20;border-radius:8px;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#e7a93c,#ffe08a)}
+#hint{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);padding:11px 18px;border-radius:12px;background:#080d14d9;border:1px solid var(--line);font-size:13px;color:#e7edf5;text-align:center;white-space:nowrap}
+#chat{position:fixed;right:20px;bottom:20px;width:min(370px,calc(100vw - 40px));display:none}
+#log{height:170px;overflow:auto;font-size:12px;line-height:1.5;color:#dce5ef;margin-bottom:9px;white-space:pre-wrap}
+#cmd{width:100%;background:#111a26;border:1px solid #ffffff2a;color:white;padding:12px;border-radius:9px;outline:none}
+#help{position:fixed;left:20px;bottom:20px;font-size:11px;color:#d4dce6;background:#0b111bc9;padding:9px 12px;border-radius:9px}
+#toast{position:fixed;top:90px;left:50%;transform:translateX(-50%);background:#101a27;border:1px solid #ffffff25;padding:10px 16px;border-radius:10px;opacity:0;transition:.2s;pointer-events:none}
+#cross{position:fixed;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#fff9;box-shadow:0 0 0 4px #fff2;pointer-events:none}
+@media(max-width:650px){#left{top:82px;width:155px;padding:10px}.brand{font-size:18px}.chip{padding:8px;font-size:11px}#help{display:none}#hint{font-size:11px;max-width:90vw;white-space:normal}}
+</style>
+</head>
+<body>
+<div id="game"></div><div id="cross"></div>
+<div id="top"><div class="brand">GTA <span>UAE</span><div style="font-size:10px;letter-spacing:3px;color:#c3ccd6">OPEN CITY • PROTOTYPE</div></div>
+<div class="hud"><div class="chip">CASH <b id="cash">$2,500</b></div><div class="chip">MODE <b id="mode">ON FOOT</b></div></div></div>
+<div id="left" class="panel"><h3>DUBAI DISTRICT</h3><div class="stat">HEALTH <b id="health">100</b><div class="bar"><i id="healthbar"></i></div></div><div class="stat">STAMINA <b id="stamina">100</b><div class="bar"><i id="staminabar"></i></div></div><div class="stat">STRENGTH <b id="strength">1</b></div><div class="stat">WANTED <b id="wanted">0</b> ★</div><div class="stat" id="zone">Free roam</div></div>
+<div id="hint">WASD move · Mouse look · SHIFT sprint · E interact · T chat</div>
+<div id="help">T — command chat &nbsp; ESC — release mouse &nbsp; Click — lock camera</div>
+<div id="chat" class="panel"><h3> CITY CHAT / COMMANDS</h3><div id="log">Welcome to GTA UAE! Type /help to see commands.</div><input id="cmd" autocomplete="off" placeholder="Type a command and press Enter…"></div>
+<div id="toast"></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const mount=document.querySelector('#game'),scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc5d8);scene.fog=new THREE.Fog(0x9bc5d8,90,310);
+const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.1,500);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;mount.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xdceeff,0x7a705e,2));const sun=new THREE.DirectionalLight(0xffe0ad,2.3);sun.position.set(-50,90,30);sun.castShadow=true;scene.add(sun);
+const mat=(c,r=.8)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(500,500),mat(0xb9ad91));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const roadMat=mat(0x303943),lineMat=mat(0xe5d6a7),sand=mat(0xd7c6a2);
+function block(x,z,w,d,h,color){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));m.position.set(x,h/2,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m}
+for(let i=-4;i<=4;i++){let road=new THREE.Mesh(new THREE.PlaneGeometry(13,500),roadMat);road.rotation.x=-Math.PI/2;road.position.set(i*42,.015,0);scene.add(road);let road2=new THREE.Mesh(new THREE.PlaneGeometry(500,13),roadMat);road2.rotation.x=-Math.PI/2;road2.position.set(0,.02,i*42);scene.add(road2)}
+for(let x=-180;x<=180;x+=42)for(let z=-180;z<=180;z+=42){if(Math.abs(x)<20&&Math.abs(z)<20)continue;const h=12+Math.random()*52,w=10+Math.random()*13,d=10+Math.random()*13;block(x+(Math.random()-.5)*8,z+(Math.random()-.5)*8,w,d,h,[0xc8bba5,0x9daeb7,0xd8d0c0,0x687b8c,0xe0d3bd][Math.floor(Math.random()*5)]);}
+const tower=block(65,-35,19,19,115,0x8aa8b4);tower.position.y=57.5;
+for(let y=0;y<110;y+=8){const band=new THREE.Mesh(new THREE.BoxGeometry(19.2,.5,19.2),mat(0xd5e1df));band.position.set(65,y+4,-35);scene.add(band)}
+function marker(x,z,color){const ring=new THREE.Mesh(new THREE.TorusGeometry(2,.16,8,32),new THREE.MeshBasicMaterial({color}));ring.rotation.x=Math.PI/2;ring.position.set(x,.15,z);scene.add(ring);return ring}
+const gym=marker(12,5,0x57e39a),carMark=marker(-12,4,0xffc65c);
+const player=new THREE.Group();const body=new THREE.Mesh(new THREE.CapsuleGeometry(.55,.9,4,8),mat(0x253d5b));body.position.y=1.15;body.castShadow=true;player.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.34,16,12),mat(0xe0b58f));head.position.y=2;player.add(head);player.position.set(0,0,0);scene.add(player);
+const car=new THREE.Group();const shell=new THREE.Mesh(new THREE.BoxGeometry(2.4,.8,4.4),mat(0xb82d27));shell.position.y=.8;shell.castShadow=true;car.add(shell);const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.8,.8,2.1),mat(0x293c4a));cabin.position.set(0,1.5,-.2);car.add(cabin);for(const x of [-1,1])for(const z of [-1.45,1.45]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.25,16),mat(0x16191d));wheel.rotation.z=Math.PI/2;wheel.position.set(x,.42,z);car.add(wheel)}car.position.set(-12,0,4);scene.add(car);
+let yaw=0,pitch=-.12,keys={},inCar=false,fly=false,speed=7,jump=8,cash=2500,health=100,stamina=100,strength=1,wanted=0,day=true,velocityY=0,onGround=true;
+const el=id=>document.getElementById(id);function toast(s){el('toast').textContent=s;el('toast').style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>el('toast').style.opacity=0,1800)}
+function log(s){const l=el('log');l.textContent+='\n'+s;l.scrollTop=l.scrollHeight}
+function updateHUD(){el('cash').textContent='$'+cash.toLocaleString();el('health').textContent=health;el('healthbar').style.width=health+'%';el('stamina').textContent=Math.round(stamina);el('staminabar').style.width=stamina+'%';el('strength').textContent=strength;el('wanted').textContent=wanted;el('mode').textContent=inCar?'DRIVING':fly?'FLY':'ON FOOT'}
+function help(){log('/help /fly /speed 20 /jump 12 /car /heal /money 5000 /tp 10 5 /day /night /gym')}
+function runCommand(raw){const a=raw.trim().split(/\s+/),c=a[0].toLowerCase(),n=Number(a[1]);if(!c)return;
+switch(c){case'/help':help();break;case'/fly':fly=!fly;toast('Fly '+(fly?'ON':'OFF'));break;case'/speed':if(n>0&&n<=60){speed=n;log('Movement speed set to '+n)}else log('Usage: /speed 1-60');break;case'/jump':if(n>0&&n<=35){jump=n;log('Jump set to '+n)}else log('Usage: /jump 1-35');break;case'/car':if(inCar){inCar=false;player.position.copy(car.position);player.position.x+=3;toast('Exited vehicle')}else{if(player.position.distanceTo(car.position)<6){inCar=true;toast('Entered your car')}else log('Come closer to the red car first.')}break;case'/heal':health=100;updateHUD();toast('Health restored');break;case'/money':if(n>=0&&n<=1000000){cash=Math.floor(n);updateHUD();log('Cash set to $'+cash+' (local game only)')}else log('Usage: /money 0-1000000');break;case'/tp':{const x=Number(a[1]),z=Number(a[2]);if(Number.isFinite(x)&&Number.isFinite(z)){(inCar?car:player).position.set(x,0,z);toast('Teleported')}else log('Usage: /tp x z');break}case'/day':day=true;scene.background.set(0x9bc5d8);sun.intensity=2.3;toast('Daytime');break;case'/night':day=false;scene.background.set(0x101b35);sun.intensity=.35;toast('Nighttime');break;case'/gym':if(player.position.distanceTo(new THREE.Vector3(12,0,5))<9){strength++;cash+=100;updateHUD();toast('Workout complete! +1 strength, +$100')}else log('Go to the green gym marker first.');break;default:log('Unknown command. Type /help.')}
+}
+const input=el('cmd'),chat=el('chat');function toggleChat(){chat.style.display=chat.style.display==='block'?'none':'block';if(chat.style.display==='block'){document.exitPointerLock?.();input.focus()}else renderer.domElement.requestPointerLock?.()}
+input.addEventListener('keydown',e=>{if(e.key==='Enter'){runCommand(input.value);input.value=''}if(e.key==='Escape')chat.style.display='none'});document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='t'&&document.activeElement!==input){toggleChat();e.preventDefault()}if(e.key==='Escape')chat.style.display='none';keys[e.key.toLowerCase()]=true;if(e.key===' '&&!inCar&&onGround){velocityY=jump;onGround=false}});document.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+renderer.domElement.addEventListener('click',()=>{if(chat.style.display!=='block')renderer.domElement.requestPointerLock?.()});document.addEventListener('mousemove',e=>{if(document.pointerLockElement===renderer.domElement&&chat.style.display!=='block'){yaw-=e.movementX*.0025;pitch=Math.max(-.65,Math.min(.35,pitch-e.movementY*.002))}});
+function interact(){if(player.position.distanceTo(new THREE.Vector3(12,0,5))<7){strength++;cash+=100;updateHUD();toast('Workout complete! +1 strength, +$100')}else if(player.position.distanceTo(car.position)<6){inCar=!inCar;toast(inCar?'Entered car':'Exited car')}else toast('Nothing to interact with nearby')}
+document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='e'&&!e.repeat&&document.activeElement!==input)interact()});
+const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);let obj=inCar?car:player;let forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw)),move=new THREE.Vector3();if(keys.w)move.add(forward);if(keys.s)move.sub(forward);if(keys.d)move.add(right);if(keys.a)move.sub(right);if(move.lengthSq())move.normalize();let actualSpeed=speed*(keys.shift?1.7:1)*(inCar?2.2:1);obj.position.addScaledVector(move,actualSpeed*dt);if(fly&&!inCar){if(keys[' '])obj.position.y+=actualSpeed*dt;if(keys.control)obj.position.y-=actualSpeed*dt}else if(!inCar){velocityY-=22*dt;player.position.y+=velocityY*dt;if(player.position.y<=0){player.position.y=0;velocityY=0;onGround=true}}if(inCar){car.rotation.y=yaw}
+let target=new THREE.Vector3(obj.position.x,obj.position.y+(inCar?1.5:1.6),obj.position.z);let offset=new THREE.Vector3(Math.sin(yaw)*10,4.5-pitch*5,Math.cos(yaw)*10);camera.position.lerp(target.clone().add(offset),.12);camera.lookAt(target);
+el('zone').textContent=player.position.distanceTo(new THREE.Vector3(12,0,5))<8?'Gym • Press E':player.position.distanceTo(car.position)<7?'Vehicle • Press E':'Free roam';stamina=Math.min(100,stamina+(keys.shift? -18:10)*dt);stamina=Math.max(0,stamina);updateHUD();renderer.render(scene,camera)}
+animate();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+updateHUD();
+</script></body></html>
