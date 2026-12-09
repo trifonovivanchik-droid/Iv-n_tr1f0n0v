@@ -140,7 +140,7 @@ function makeCar(x,z,color){
  for(const xw of [-.83,.83]){const lamp=new THREE.Mesh(new THREE.BoxGeometry(.48,.18,.06),new THREE.MeshBasicMaterial({color:0xfff0bf}));lamp.position.set(xw,.92,-2.28);vehicle.add(lamp)}
  vehicle.position.set(x,0,z);scene.add(vehicle);cars.push(vehicle);return vehicle;
 }
-makeCar(-12,4,0xb82d27);makeCar(18,4,0x2476b9);makeCar(-18,46,0xe2b84e);makeCar(25,-38,0xeeeeee);makeCar(-58,20,0x34795e);
+makeCar(-12,9,0xb82d27);makeCar(18,9,0x2476b9);makeCar(-18,51,0xe2b84e);makeCar(25,-33,0xeeeeee);makeCar(-58,9,0x34795e);
 let car=cars[0];
 let yaw=0,pitch=-.12,keys={},inCar=false,fly=false,speed=7,jump=8,cash=2500,health=100,stamina=100,strength=1,wanted=0,day=true,velocityY=0,onGround=true;
 const el=id=>document.getElementById(id);function toast(s){el('toast').textContent=s;el('toast').style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>el('toast').style.opacity=0,1800)}
