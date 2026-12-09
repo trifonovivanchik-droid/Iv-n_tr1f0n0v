@@ -28,7 +28,7 @@
 #stickKnob{position:absolute;left:39px;top:39px;width:50px;height:50px;border-radius:50%;background:#f4c45ecc;border:2px solid #fff9;box-shadow:0 3px 15px #0008}
 #lookArea{position:absolute;right:0;top:20%;width:52%;height:55%;pointer-events:auto;touch-action:none}
 .touchBtn{position:absolute;pointer-events:auto;touch-action:none;border:1px solid #ffffff80;background:#101a2bd9;color:white;border-radius:50%;width:62px;height:62px;font-weight:800;font-size:11px;box-shadow:0 4px 14px #0007}
-#mobilePad{display:none;position:absolute;left:18px;bottom:22px;width:166px;height:166px;pointer-events:none}.padBtn{position:absolute;width:54px;height:54px;border:1px solid #ffffffa0;border-radius:15px;background:#101a2be8;color:#fff;font-size:22px;font-weight:900;pointer-events:auto;touch-action:none;box-shadow:0 4px 14px #0008}.padBtn[data-key="w"]{left:56px;top:0}.padBtn[data-key="a"]{left:0;top:56px}.padBtn[data-key="s"]{left:56px;top:112px}.padBtn[data-key="d"]{left:112px;top:56px}#btnJump{right:25px;bottom:115px}#btnRun{right:96px;bottom:42px}#btnUse{right:25px;bottom:42px;background:#b47a22e8}#btnChat{right:25px;top:105px;width:48px;height:48px;border-radius:14px}#btnWeapons{right:96px;bottom:115px;background:#236b9bef;border-radius:16px;width:76px;height:54px}#btnFire{right:178px;bottom:42px;background:#168c9b;width:68px;height:62px;border-radius:16px}#btnView{right:18px;top:160px;width:62px;height:48px;border-radius:14px;background:#7250a8}#weaponMenu{display:none;position:fixed;right:18px;bottom:185px;z-index:40;width:220px;background:rgba(9,14,22,.96);border:1px solid #ffffff35;border-radius:14px;padding:12px;pointer-events:auto}#weaponMenu h3{margin:0 0 9px;color:#f4c45e;font-size:12px;letter-spacing:1px}#weaponMenu button{display:block;width:100%;margin:6px 0;padding:10px;border:1px solid #ffffff25;border-radius:9px;background:#182638;color:white;text-align:left;font-weight:700}#weaponMenu button.active{border-color:#f4c45e;background:#3b321d}
+#mobilePad{display:none;position:absolute;left:18px;bottom:22px;width:166px;height:166px;pointer-events:none}.padBtn{position:absolute;width:54px;height:54px;border:1px solid #ffffffa0;border-radius:15px;background:#101a2be8;color:#fff;font-size:22px;font-weight:900;pointer-events:auto;touch-action:none;box-shadow:0 4px 14px #0008}.padBtn[data-key="w"]{left:56px;top:0}.padBtn[data-key="a"]{left:0;top:56px}.padBtn[data-key="s"]{left:56px;top:112px}.padBtn[data-key="d"]{left:112px;top:56px}#btnJump{right:25px;bottom:115px}#btnRun{right:96px;bottom:42px}#btnUse{right:25px;bottom:42px;background:#b47a22e8}#btnChat{right:25px;top:105px;width:48px;height:48px;border-radius:14px}#btnWeapons{right:96px;bottom:115px;background:#236b9bef;border-radius:16px;width:76px;height:54px}#btnFire{right:178px;bottom:42px;background:#168c9b;width:68px;height:62px;border-radius:16px}#btnView{right:18px;top:160px;width:62px;height:48px;border-radius:14px;background:#7250a8}#weaponMenu{display:none;position:fixed;right:18px;bottom:185px;z-index:40;width:230px;max-height:62vh;overflow-y:auto;background:rgba(9,14,22,.97);border:1px solid #ffffff35;border-radius:14px;padding:12px;pointer-events:auto;overscroll-behavior:contain}#weaponMenu h3{margin:0 0 9px;color:#f4c45e;font-size:12px;letter-spacing:1px}#weaponMenu button{display:block;width:100%;margin:6px 0;padding:10px;border:1px solid #ffffff25;border-radius:9px;background:#182638;color:white;text-align:left;font-weight:700}#weaponMenu button.active{border-color:#f4c45e;background:#3b321d}
 @media(pointer:coarse),(hover:none),(max-width:900px){#touchControls{display:block}#mobilePad{display:block}#stickBase{display:none}#hint{bottom:180px;max-width:80vw;white-space:normal}#help{display:none}#left{left:10px;top:78px;width:145px;padding:9px}.brand{font-size:17px}.brand div{font-size:8px!important}.chip{font-size:10px;padding:7px}#chat{z-index:15;left:50%;right:auto;bottom:15px;transform:translateX(-50%);width:calc(100vw - 28px)}#messages{height:100px}#log{height:35px}#cmd{font-size:16px}}
 </style>
 </head>
@@ -37,10 +37,10 @@
 <div id="top"><div class="brand">GTA <span>UAE</span><div style="font-size:10px;letter-spacing:3px;color:#c3ccd6">OPEN CITY • PROTOTYPE</div></div>
 <div class="hud"><div class="chip">CASH <b id="cash">$2,500</b></div><div class="chip">MODE <b id="mode">ON FOOT</b></div></div></div>
 <div id="left" class="panel"><h3>DUBAI DISTRICT</h3><div class="stat">HEALTH <b id="health">100</b><div class="bar"><i id="healthbar"></i></div></div><div class="stat">STAMINA <b id="stamina">100</b><div class="bar"><i id="staminabar"></i></div></div><div class="stat">STRENGTH <b id="strength">1</b></div><div class="stat">WANTED <b id="wanted">0</b> ★</div><div class="stat" id="zone">Free roam</div></div>
-<div id="hint">WASD move/drive · Mouse look · SHIFT sprint · E enter/exit · 1–3 gear · T chat</div>
+<div id="hint">WASD move/drive · Mouse look · SHIFT sprint · E enter/exit · 1–0 gear · G gear menu · T chat</div>
 <div id="help">T — command chat &nbsp; ESC — release mouse &nbsp; Click — lock camera</div>
 <div id="chat" class="panel"><h3>🌐 CITY CHAT <span id="chatStatus" style="float:right;color:#9eacbb;font-weight:500">Connecting…</span></h3><div id="messages" aria-live="polite"></div><div id="log">Welcome! Type a message to chat, or /help for commands.</div><input id="cmd" autocomplete="off" placeholder="Message everyone… ( /help for commands )"></div>
-<div id="toast"></div><div id="weaponMenu"><h3>ARCADE GEAR</h3><button data-weapon="0">1 · Neon sidearm</button><button data-weapon="1">2 · Foam burst blaster</button><button data-weapon="2">3 · Paint launcher</button></div>
+<div id="toast"></div><div id="weaponMenu"><h3>ARCADE GEAR · 10 TYPES</h3><button data-weapon="0">1 · Neon Pulse</button><button data-weapon="1">2 · Foam Scatter</button><button data-weapon="2">3 · Paint Launcher</button><button data-weapon="3">4 · Prism Beam</button><button data-weapon="4">5 · Bubble Cannon</button><button data-weapon="5">6 · Sonic Rings</button><button data-weapon="6">7 · Freeze Pop</button><button data-weapon="7">8 · Confetti Burst</button><button data-weapon="8">9 · Magnet Orbs</button><button data-weapon="9">0 · Rainbow Wave</button></div>
 <div id="touchControls"><div id="stickBase"><div id="stickKnob"></div></div><div id="lookArea" aria-label="Drag to rotate camera"></div><div id="mobilePad"><button class="padBtn" data-key="w">▲</button><button class="padBtn" data-key="a">◀</button><button class="padBtn" data-key="s">▼</button><button class="padBtn" data-key="d">▶</button></div><button class="touchBtn" id="btnJump">JUMP</button><button class="touchBtn" id="btnRun">RUN</button><button class="touchBtn" id="btnUse">USE</button><button class="touchBtn" id="btnChat">CHAT</button><button class="touchBtn" id="btnWeapons">WEAPONS</button><button class="touchBtn" id="btnFire">FIRE</button><button class="touchBtn" id="btnView">VIEW</button></div>
 <script>
 (function(){
@@ -133,9 +133,16 @@ function setCameraMode(value){firstPerson=!!value;if(firstPerson){player.remove(
 function toggleCameraMode(){setCameraMode(!firstPerson)}
 let selectedGear=0;
 const gearDefs=[
- {body:0x35c9e8,accent:0xf4c45e,barrel:.62},
- {body:0x70d18b,accent:0x253d4b,barrel:.82},
- {body:0xe58bce,accent:0xffd36a,barrel:.95}
+ {body:0x35c9e8,accent:0xf4c45e,barrel:.62,orb:.14,rate:320,speed:32},
+ {body:0x70d18b,accent:0x253d4b,barrel:.82,orb:.11,rate:520,speed:27},
+ {body:0xe58bce,accent:0xffd36a,barrel:.95,orb:.19,rate:650,speed:24},
+ {body:0x7967ff,accent:0x61f4ff,barrel:.72,orb:.12,rate:180,speed:42},
+ {body:0x4bd5c7,accent:0xb5fff2,barrel:.9,orb:.25,rate:850,speed:19},
+ {body:0xf1bd52,accent:0xffffff,barrel:.55,orb:.17,rate:420,speed:30},
+ {body:0x83c9ff,accent:0xdff8ff,barrel:.78,orb:.2,rate:700,speed:22},
+ {body:0xff7bb4,accent:0xffe18a,barrel:.65,orb:.1,rate:120, speed:35},
+ {body:0xb28cff,accent:0x70e7ff,barrel:.88,orb:.16,rate:380,speed:28},
+ {body:0xff8c45,accent:0xfff06a,barrel:1.05,orb:.23,rate:900,speed:25}
 ];
 function buildGear(index){
  while(heldGear.children.length)heldGear.remove(heldGear.children[0]);
@@ -151,7 +158,7 @@ function buildGear(index){
 function chooseGear(index){
  selectedGear=index;buildGear(index);
  document.querySelectorAll('#weaponMenu button').forEach(b=>b.classList.toggle('active',Number(b.dataset.weapon)===index));
- const names=['Neon sidearm','Foam burst blaster','Paint launcher'];
+ const names=['Neon Pulse','Foam Scatter','Paint Launcher','Prism Beam','Bubble Cannon','Sonic Rings','Freeze Pop','Confetti Burst','Magnet Orbs','Rainbow Wave'];
  toast(names[index]+' equipped');
 }
 function toggleWeapons(){
@@ -176,16 +183,16 @@ function makePracticeTarget(x,z){
 }
 makePracticeTarget(-4.5,-15);makePracticeTarget(0,-17);makePracticeTarget(4.5,-15);
 function fireArcade(){
- const now=performance.now();if(now-lastShotAt<320||inCar)return;lastShotAt=now;
- const colors=[0x39dfff,0x80f0a0,0xff86d8],color=colors[selectedGear]||colors[0];
+ const now=performance.now(),d=gearDefs[selectedGear];if(now-lastShotAt<d.rate||inCar)return;lastShotAt=now;
+ const colors=[0x39dfff,0x80f0a0,0xff86d8,0x61f4ff,0xb5fff2,0xffffff,0xdff8ff,0xffe18a,0x70e7ff,0xfff06a],color=colors[selectedGear]||colors[0];
  const direction=new THREE.Vector3(-Math.sin(yaw),-pitch*.75,-Math.cos(yaw)).normalize();
  const start=player.position.clone().add(new THREE.Vector3(0,1.48,0)).addScaledVector(direction,.8);
- const orb=new THREE.Mesh(new THREE.SphereGeometry(selectedGear===2?.19:.14,12,10),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.96}));
- orb.position.copy(start);scene.add(orb);arcadeShots.push({mesh:orb,direction,life:0});
+ const orb=new THREE.Mesh(new THREE.SphereGeometry(d.orb,12,10),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.96}));
+ orb.position.copy(start);scene.add(orb);arcadeShots.push({mesh:orb,direction,life:0,speed:d.speed});
 }
 function updateArcadeShots(dt){
  for(let i=arcadeShots.length-1;i>=0;i--){
-  const shot=arcadeShots[i];shot.life+=dt;shot.mesh.position.addScaledVector(shot.direction,32*dt);
+  const shot=arcadeShots[i];shot.life+=dt;shot.mesh.position.addScaledVector(shot.direction,shot.speed*dt);
   let hit=false;
   for(const target of targets){
    if(target.userData.cooldown>0)continue;
@@ -225,12 +232,12 @@ async function setupFirebaseChat(){try{const [appMod,authMod,dbMod]=await Promis
 setupFirebaseChat();
 async function sendCityMessage(text){const clean=text.trim().slice(0,180);if(!clean)return;if(!firebaseUser){log('Connecting to chat… please try again.');return}const now=Date.now();if(now-lastChatSent<1500){log('Please wait a moment before sending again.');return}lastChatSent=now;const name='Player-'+firebaseUser.uid.slice(0,4);try{await push(ref(firebaseDB,'cityChat'),{uid:firebaseUser.uid,name,text:clean,createdAt:serverTimestamp()})}catch(err){log('Message was not sent: '+err.message)}}
 function updateHUD(){el('cash').textContent='$'+cash.toLocaleString();el('health').textContent=health;el('healthbar').style.width=health+'%';el('stamina').textContent=Math.round(stamina);el('staminabar').style.width=stamina+'%';el('strength').textContent=strength;el('wanted').textContent=wanted;el('mode').textContent=inCar?'DRIVING':fly?'FLY':'ON FOOT'}
-function help(){log('/help /fly /speed 20 /jump 12 /car /heal /money 5000 /tp 10 5 /day /night /gym — 1–3: select arcade gear')}
+function help(){log('/help /fly /speed 20 /jump 12 /car /heal /money 5000 /tp 10 5 /day /night /gym — 1–0: select arcade gear · G: gear menu')}
 function runCommand(raw){const a=raw.trim().split(/\s+/),c=a[0].toLowerCase(),n=Number(a[1]);if(!c)return;
 switch(c){case'/help':help();break;case'/fly':fly=!fly;toast('Fly '+(fly?'ON':'OFF'));break;case'/speed':if(n>0&&n<=60){speed=n;log('Movement speed set to '+n)}else log('Usage: /speed 1-60');break;case'/jump':if(n>0&&n<=35){jump=n;log('Jump set to '+n)}else log('Usage: /jump 1-35');break;case'/car':if(inCar){inCar=false;player.position.copy(car.position);player.position.x+=3;toast('Exited vehicle')}else{car=cars.reduce((best,v)=>player.position.distanceTo(v.position)<player.position.distanceTo(best.position)?v:best,cars[0]);if(player.position.distanceTo(car.position)<7){inCar=true;toast('Entered vehicle')}else log('Come closer to a car first.')}break;case'/heal':health=100;updateHUD();toast('Health restored');break;case'/money':if(n>=0&&n<=1000000){cash=Math.floor(n);updateHUD();log('Cash set to $'+cash+' (local game only)')}else log('Usage: /money 0-1000000');break;case'/tp':{const x=Number(a[1]),z=Number(a[2]);if(Number.isFinite(x)&&Number.isFinite(z)){(inCar?car:player).position.set(x,0,z);toast('Teleported')}else log('Usage: /tp x z');break}case'/day':day=true;scene.background.set(0x9bc5d8);sun.intensity=2.3;toast('Daytime');break;case'/night':day=false;scene.background.set(0x101b35);sun.intensity=.35;toast('Nighttime');break;case'/gym':if(player.position.distanceTo(new THREE.Vector3(12,0,5))<9){strength++;cash+=100;updateHUD();toast('Workout complete! +1 strength, +$100')}else log('Go to the green gym marker first.');break;default:log('Unknown command. Type /help.')}
 }
 const input=el('cmd'),chat=el('chat');function toggleChat(){chat.style.display=chat.style.display==='block'?'none':'block';if(chat.style.display==='block'){document.exitPointerLock?.();input.focus()}else if(!('ontouchstart' in window))renderer.domElement.requestPointerLock?.()}
-input.addEventListener('keydown',e=>{if(e.key==='Enter'){const value=input.value.trim();if(value.startsWith('/'))runCommand(value);else sendCityMessage(value);input.value=''}if(e.key==='Escape')chat.style.display='none'});document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='v'&&!e.repeat&&document.activeElement!==input)toggleCameraMode();if(e.key.toLowerCase()==='f'&&!e.repeat&&document.activeElement!==input)fireArcade();if(e.key.toLowerCase()==='t'&&document.activeElement!==input){toggleChat();e.preventDefault()}if(e.key==='Escape')chat.style.display='none';keys[e.key.toLowerCase()]=true;if(e.key===' '&&!inCar&&onGround){velocityY=jump;onGround=false}if(['1','2','3'].includes(e.key)&&document.activeElement!==input)chooseGear(Number(e.key)-1);});document.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+input.addEventListener('keydown',e=>{if(e.key==='Enter'){const value=input.value.trim();if(value.startsWith('/'))runCommand(value);else sendCityMessage(value);input.value=''}if(e.key==='Escape')chat.style.display='none'});document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='v'&&!e.repeat&&document.activeElement!==input)toggleCameraMode();if(e.key.toLowerCase()==='f'&&!e.repeat&&document.activeElement!==input)fireArcade();if(e.key.toLowerCase()==='t'&&document.activeElement!==input){toggleChat();e.preventDefault()}if(e.key==='Escape')chat.style.display='none';keys[e.key.toLowerCase()]=true;if(e.key===' '&&!inCar&&onGround){velocityY=jump;onGround=false}if(['1','2','3','4','5','6','7','8','9','0'].includes(e.key)&&document.activeElement!==input)chooseGear(e.key==='0'?9:Number(e.key)-1);if(e.key.toLowerCase()==='g'&&!e.repeat&&document.activeElement!==input)toggleWeapons();});document.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 renderer.domElement.addEventListener('click',()=>{if(chat.style.display!=='block'&&!('ontouchstart' in window))renderer.domElement.requestPointerLock?.()});document.addEventListener('mousemove',e=>{if(document.pointerLockElement===renderer.domElement&&chat.style.display!=='block'){yaw-=e.movementX*.0025;pitch=Math.max(-1.25,Math.min(1.1,pitch-e.movementY*.002))}});
 function interact(){if(player.position.distanceTo(new THREE.Vector3(12,0,5))<7){strength++;cash+=100;updateHUD();toast('Workout complete! +1 strength, +$100')}else if(inCar){inCar=false;player.position.copy(car.position);player.position.x+=3;toast('Exited vehicle')}else{const nearest=cars.reduce((best,v)=>player.position.distanceTo(v.position)<player.position.distanceTo(best.position)?v:best,cars[0]);if(player.position.distanceTo(nearest.position)<7){car=nearest;inCar=true;toast('Entered vehicle')}else toast('Come closer to a car or gym')}}
 document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='e'&&!e.repeat&&document.activeElement!==input)interact()});
