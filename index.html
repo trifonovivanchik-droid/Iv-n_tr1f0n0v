@@ -125,8 +125,9 @@ if(coarse){
  document.querySelectorAll('.padBtn').forEach(b=>{const key=b.dataset.key;const on=e=>{e.preventDefault();keys[key]=true};const off=e=>{if(e)e.preventDefault();keys[key]=false};b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('lostpointercapture',off);b.addEventListener('touchstart',on,{passive:false});b.addEventListener('touchend',off,{passive:false});b.addEventListener('touchcancel',off,{passive:false})});
  const hold=(id,key)=>{const b=el(id);const on=e=>{e.preventDefault();keys[key]=true};const off=e=>{if(e)e.preventDefault();keys[key]=false};b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('lostpointercapture',off);b.addEventListener('touchstart',on,{passive:false});b.addEventListener('touchend',off,{passive:false});b.addEventListener('touchcancel',off,{passive:false})};
  hold('btnJump',' ');hold('btnRun','shift');
- const use=el('btnUse'),useAction=e=>{e.preventDefault();interact()};use.addEventListener('pointerdown',useAction);use.addEventListener('touchstart',useAction,{passive:false});
- const chatButton=el('btnChat'),chatAction=e=>{e.preventDefault();toggleChat()};chatButton.addEventListener('pointerdown',chatAction);chatButton.addEventListener('touchstart',chatAction,{passive:false});
+ const use=el('btnUse'),useAction=e=>{e.preventDefault();interact()};
+ const chatButton=el('btnChat'),chatAction=e=>{e.preventDefault();toggleChat()};
+ if(window.PointerEvent){use.addEventListener('pointerdown',useAction);chatButton.addEventListener('pointerdown',chatAction)}else{use.addEventListener('touchstart',useAction,{passive:false});chatButton.addEventListener('touchstart',chatAction,{passive:false})}
  el('hint').textContent='D-pad: move · Drag right side: camera · JUMP · RUN · USE · CHAT';
 }
 
