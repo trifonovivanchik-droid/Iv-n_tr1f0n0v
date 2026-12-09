@@ -21,6 +21,15 @@
 #toast{position:fixed;top:90px;left:50%;transform:translateX(-50%);background:#101a27;border:1px solid #ffffff25;padding:10px 16px;border-radius:10px;opacity:0;transition:.2s;pointer-events:none}
 #cross{position:fixed;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#fff9;box-shadow:0 0 0 4px #fff2;pointer-events:none}
 @media(max-width:650px){#left{top:82px;width:155px;padding:10px}.brand{font-size:18px}.chip{padding:8px;font-size:11px}#help{display:none}#hint{font-size:11px;max-width:90vw;white-space:normal}}
+
+/* Tablet and phone controls */
+#touchControls{display:none;position:fixed;inset:0;z-index:8;pointer-events:none;touch-action:none}
+#stickBase{position:absolute;left:24px;bottom:30px;width:132px;height:132px;border:2px solid #ffffff70;background:#07111a66;border-radius:50%;pointer-events:auto;touch-action:none}
+#stickKnob{position:absolute;left:39px;top:39px;width:50px;height:50px;border-radius:50%;background:#f4c45ecc;border:2px solid #fff9;box-shadow:0 3px 15px #0008}
+#lookArea{position:absolute;right:0;top:20%;width:52%;height:55%;pointer-events:auto;touch-action:none}
+.touchBtn{position:absolute;pointer-events:auto;touch-action:none;border:1px solid #ffffff80;background:#101a2bd9;color:white;border-radius:50%;width:62px;height:62px;font-weight:800;font-size:11px;box-shadow:0 4px 14px #0007}
+#btnJump{right:25px;bottom:115px}#btnRun{right:96px;bottom:42px}#btnUse{right:25px;bottom:42px;background:#b47a22e8}#btnChat{right:25px;top:105px;width:48px;height:48px;border-radius:14px}
+@media(pointer:coarse),(max-width:900px){#touchControls{display:block}#hint{bottom:180px;max-width:80vw;white-space:normal}#help{display:none}#left{left:10px;top:78px;width:145px;padding:9px}.brand{font-size:17px}.brand div{font-size:8px!important}.chip{font-size:10px;padding:7px}#chat{z-index:15;left:50%;right:auto;bottom:15px;transform:translateX(-50%);width:calc(100vw - 28px)}#log{height:125px}#cmd{font-size:16px}}
 </style>
 </head>
 <body>
@@ -32,6 +41,7 @@
 <div id="help">T — command chat &nbsp; ESC — release mouse &nbsp; Click — lock camera</div>
 <div id="chat" class="panel"><h3> CITY CHAT / COMMANDS</h3><div id="log">Welcome to GTA UAE! Type /help to see commands.</div><input id="cmd" autocomplete="off" placeholder="Type a command and press Enter…"></div>
 <div id="toast"></div>
+<div id="touchControls"><div id="stickBase"><div id="stickKnob"></div></div><div id="lookArea" aria-label="Drag to rotate camera"></div><button class="touchBtn" id="btnJump">JUMP</button><button class="touchBtn" id="btnRun">RUN</button><button class="touchBtn" id="btnUse">USE</button><button class="touchBtn" id="btnChat">CHAT</button></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const mount=document.querySelector('#game'),scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc5d8);scene.fog=new THREE.Fog(0x9bc5d8,90,310);
@@ -58,11 +68,32 @@ function help(){log('/help /fly /speed 20 /jump 12 /car /heal /money 5000 /tp 10
 function runCommand(raw){const a=raw.trim().split(/\s+/),c=a[0].toLowerCase(),n=Number(a[1]);if(!c)return;
 switch(c){case'/help':help();break;case'/fly':fly=!fly;toast('Fly '+(fly?'ON':'OFF'));break;case'/speed':if(n>0&&n<=60){speed=n;log('Movement speed set to '+n)}else log('Usage: /speed 1-60');break;case'/jump':if(n>0&&n<=35){jump=n;log('Jump set to '+n)}else log('Usage: /jump 1-35');break;case'/car':if(inCar){inCar=false;player.position.copy(car.position);player.position.x+=3;toast('Exited vehicle')}else{if(player.position.distanceTo(car.position)<6){inCar=true;toast('Entered your car')}else log('Come closer to the red car first.')}break;case'/heal':health=100;updateHUD();toast('Health restored');break;case'/money':if(n>=0&&n<=1000000){cash=Math.floor(n);updateHUD();log('Cash set to $'+cash+' (local game only)')}else log('Usage: /money 0-1000000');break;case'/tp':{const x=Number(a[1]),z=Number(a[2]);if(Number.isFinite(x)&&Number.isFinite(z)){(inCar?car:player).position.set(x,0,z);toast('Teleported')}else log('Usage: /tp x z');break}case'/day':day=true;scene.background.set(0x9bc5d8);sun.intensity=2.3;toast('Daytime');break;case'/night':day=false;scene.background.set(0x101b35);sun.intensity=.35;toast('Nighttime');break;case'/gym':if(player.position.distanceTo(new THREE.Vector3(12,0,5))<9){strength++;cash+=100;updateHUD();toast('Workout complete! +1 strength, +$100')}else log('Go to the green gym marker first.');break;default:log('Unknown command. Type /help.')}
 }
-const input=el('cmd'),chat=el('chat');function toggleChat(){chat.style.display=chat.style.display==='block'?'none':'block';if(chat.style.display==='block'){document.exitPointerLock?.();input.focus()}else renderer.domElement.requestPointerLock?.()}
+const input=el('cmd'),chat=el('chat');function toggleChat(){chat.style.display=chat.style.display==='block'?'none':'block';if(chat.style.display==='block'){document.exitPointerLock?.();input.focus()}else if(!('ontouchstart' in window))renderer.domElement.requestPointerLock?.()}
 input.addEventListener('keydown',e=>{if(e.key==='Enter'){runCommand(input.value);input.value=''}if(e.key==='Escape')chat.style.display='none'});document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='t'&&document.activeElement!==input){toggleChat();e.preventDefault()}if(e.key==='Escape')chat.style.display='none';keys[e.key.toLowerCase()]=true;if(e.key===' '&&!inCar&&onGround){velocityY=jump;onGround=false}});document.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-renderer.domElement.addEventListener('click',()=>{if(chat.style.display!=='block')renderer.domElement.requestPointerLock?.()});document.addEventListener('mousemove',e=>{if(document.pointerLockElement===renderer.domElement&&chat.style.display!=='block'){yaw-=e.movementX*.0025;pitch=Math.max(-.65,Math.min(.35,pitch-e.movementY*.002))}});
+renderer.domElement.addEventListener('click',()=>{if(chat.style.display!=='block'&&!('ontouchstart' in window))renderer.domElement.requestPointerLock?.()});document.addEventListener('mousemove',e=>{if(document.pointerLockElement===renderer.domElement&&chat.style.display!=='block'){yaw-=e.movementX*.0025;pitch=Math.max(-.65,Math.min(.35,pitch-e.movementY*.002))}});
 function interact(){if(player.position.distanceTo(new THREE.Vector3(12,0,5))<7){strength++;cash+=100;updateHUD();toast('Workout complete! +1 strength, +$100')}else if(player.position.distanceTo(car.position)<6){inCar=!inCar;toast(inCar?'Entered car':'Exited car')}else toast('Nothing to interact with nearby')}
 document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='e'&&!e.repeat&&document.activeElement!==input)interact()});
+
+/* Touchscreen controls: virtual joystick, swipe camera, and action buttons */
+const coarse=('ontouchstart' in window)||navigator.maxTouchPoints>0;
+if(coarse){
+ const base=el('stickBase'),knob=el('stickKnob'),look=el('lookArea');
+ let stickId=null,lookId=null,origin={x:0,y:0},lastLook={x:0,y:0};
+ function setStick(e){const r=base.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const max=43,len=Math.hypot(dx,dy)||1;if(len>max){dx=dx/len*max;dy=dy/len*max}knob.style.transform=`translate(${dx}px,${dy}px)`;keys.w=dy<-12;keys.s=dy>12;keys.a=dx<-12;keys.d=dx>12}
+ function clearStick(){stickId=null;knob.style.transform='';keys.w=keys.a=keys.s=keys.d=false}
+ base.addEventListener('pointerdown',e=>{e.preventDefault();stickId=e.pointerId;base.setPointerCapture(stickId);setStick(e)});
+ base.addEventListener('pointermove',e=>{if(e.pointerId===stickId){e.preventDefault();setStick(e)}});
+ base.addEventListener('pointerup',e=>{if(e.pointerId===stickId)clearStick()});base.addEventListener('pointercancel',clearStick);
+ look.addEventListener('pointerdown',e=>{if(chat.style.display==='block')return;e.preventDefault();lookId=e.pointerId;lastLook={x:e.clientX,y:e.clientY};look.setPointerCapture(lookId)});
+ look.addEventListener('pointermove',e=>{if(e.pointerId!==lookId)return;e.preventDefault();const dx=e.clientX-lastLook.x,dy=e.clientY-lastLook.y;yaw-=dx*.006;pitch=Math.max(-.65,Math.min(.35,pitch-dy*.005));lastLook={x:e.clientX,y:e.clientY}});
+ const stopLook=e=>{if(e.pointerId===lookId)lookId=null};look.addEventListener('pointerup',stopLook);look.addEventListener('pointercancel',stopLook);
+ const hold=(id,key)=>{const b=el(id);b.addEventListener('pointerdown',e=>{e.preventDefault();keys[key]=true;b.setPointerCapture(e.pointerId)});const off=()=>keys[key]=false;b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('lostpointercapture',off)};
+ hold('btnJump',' ');hold('btnRun','shift');
+ el('btnUse').addEventListener('pointerdown',e=>{e.preventDefault();interact()});
+ el('btnChat').addEventListener('pointerdown',e=>{e.preventDefault();toggleChat()});
+ el('hint').textContent='Left stick: move · Drag right side: look · JUMP · RUN · USE · CHAT';
+}
+
 const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);let obj=inCar?car:player;let forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw)),move=new THREE.Vector3();if(keys.w)move.add(forward);if(keys.s)move.sub(forward);if(keys.d)move.add(right);if(keys.a)move.sub(right);if(move.lengthSq())move.normalize();let actualSpeed=speed*(keys.shift?1.7:1)*(inCar?2.2:1);obj.position.addScaledVector(move,actualSpeed*dt);if(fly&&!inCar){if(keys[' '])obj.position.y+=actualSpeed*dt;if(keys.control)obj.position.y-=actualSpeed*dt}else if(!inCar){velocityY-=22*dt;player.position.y+=velocityY*dt;if(player.position.y<=0){player.position.y=0;velocityY=0;onGround=true}}if(inCar){car.rotation.y=yaw}
 let target=new THREE.Vector3(obj.position.x,obj.position.y+(inCar?1.5:1.6),obj.position.z);let offset=new THREE.Vector3(Math.sin(yaw)*10,4.5-pitch*5,Math.cos(yaw)*10);camera.position.lerp(target.clone().add(offset),.12);camera.lookAt(target);
 el('zone').textContent=player.position.distanceTo(new THREE.Vector3(12,0,5))<8?'Gym • Press E':player.position.distanceTo(car.position)<7?'Vehicle • Press E':'Free roam';stamina=Math.min(100,stamina+(keys.shift? -18:10)*dt);stamina=Math.max(0,stamina);updateHUD();renderer.render(scene,camera)}
