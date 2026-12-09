@@ -42,6 +42,17 @@
 <div id="chat" class="panel"><h3>🌐 CITY CHAT <span id="chatStatus" style="float:right;color:#9eacbb;font-weight:500">Connecting…</span></h3><div id="messages" aria-live="polite"></div><div id="log">Welcome! Type a message to chat, or /help for commands.</div><input id="cmd" autocomplete="off" placeholder="Message everyone… ( /help for commands )"></div>
 <div id="toast"></div><div id="weaponMenu"><h3>ARCADE GEAR</h3><button data-weapon="0">1 · Neon sidearm</button><button data-weapon="1">2 · Foam burst blaster</button><button data-weapon="2">3 · Paint launcher</button></div>
 <div id="touchControls"><div id="stickBase"><div id="stickKnob"></div></div><div id="lookArea" aria-label="Drag to rotate camera"></div><div id="mobilePad"><button class="padBtn" data-key="w">▲</button><button class="padBtn" data-key="a">◀</button><button class="padBtn" data-key="s">▼</button><button class="padBtn" data-key="d">▶</button></div><button class="touchBtn" id="btnJump">JUMP</button><button class="touchBtn" id="btnRun">RUN</button><button class="touchBtn" id="btnUse">USE</button><button class="touchBtn" id="btnChat">CHAT</button><button class="touchBtn" id="btnWeapons">WEAPONS</button></div>
+<script>
+(function(){
+ function show(message){
+  var box=document.getElementById('startupError');
+  if(!box){box=document.createElement('div');box.id='startupError';box.style.cssText='position:fixed;z-index:99999;left:12px;right:12px;bottom:12px;max-height:38vh;overflow:auto;padding:12px;background:#260f14;color:#fff;border:1px solid #ff657a;border-radius:10px;font:12px/1.45 monospace;white-space:pre-wrap;';document.body.appendChild(box)}
+  box.textContent='GTA UAE startup error:\n'+message;
+ }
+ window.addEventListener('error',function(e){show((e.message||'Script loading error')+'\n'+(e.filename||'')+':'+(e.lineno||''))});
+ window.addEventListener('unhandledrejection',function(e){show(e.reason&&e.reason.stack?e.reason.stack:String(e.reason))});
+})();
+</script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const firebaseConfig={apiKey:"AIzaSyAUsOUo5b6mV9GCTZWgNBaEopWLTJ7MXRI",authDomain:"gta-uae.firebaseapp.com",databaseURL:"https://gta-uae-default-rtdb.firebaseio.com",projectId:"gta-uae",storageBucket:"gta-uae.firebasestorage.app",messagingSenderId:"460165509157",appId:"1:460165509157:web:bf13a7c11230d47c234fcc"};
